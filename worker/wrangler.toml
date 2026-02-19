@@ -1,0 +1,28 @@
+name = "paperchat-worker"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[ai]
+binding = "AI"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "paperchat-db"
+database_id = "1226549f-25d2-45a3-a30a-502ca16de5ec"
+
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "paper-chunks"
+
+[durable_objects]
+bindings = [
+    { name = "CHAT_SESSION", class_name = "ChatSession" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ChatSession"]
+
+[vars]
+ENVIRONMENT = "development"
